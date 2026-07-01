@@ -12,6 +12,7 @@ export function DesktopNavbar() {
     { label: 'Komik', href: '/komik' },
     { label: 'Dracin', href: '/dracin' },
     { label: 'Movie Indo', href: '/movie-indo' },
+    { label: 'Getcontact', href: '/getkontak' },
   ];
 
   return (
@@ -44,8 +45,8 @@ export function MobileNavbar() {
     { label: 'Anime', href: '/anime', icon: 'smart_display' },
     { label: 'Komik', href: '/komik', icon: 'menu_book' },
     { label: 'Dracin', href: '/dracin', icon: 'live_tv' },
+    { label: 'Getcontact', href: '/getkontak', icon: 'phone_in_talk' },
     { label: 'Movie Indo', href: '/movie-indo', icon: 'movie' },
-    { label: 'Profile', href: '#', icon: 'person' },
   ];
 
   return (

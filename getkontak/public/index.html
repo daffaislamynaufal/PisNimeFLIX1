@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getcontact Web Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Branding -->
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <h1>GetContact <span>Web Lookup</span></h1>
+      </div>
+      
+      <a href="admin.html" id="toggle-settings-btn" class="icon-button btn-secondary" title="Configure Credentials" style="text-decoration: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Admin Panel</span>
+      </a>
+    </header>
+
+    <main class="app-main">
+      <!-- Search Input Section -->
+      <section class="search-section card">
+        <form id="search-form" class="search-form">
+          <div class="input-group">
+            <span class="prefix-indicator">+</span>
+            <input type="text" id="phone-input" placeholder="e.g. 62812345678 or 0812345678" required autocomplete="off">
+            <button type="submit" class="btn-primary" id="search-submit">
+              <span>Search Number</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Status Indicator -->
+      <div id="status-container" class="status-container hidden">
+        <div class="spinner"></div>
+        <p id="status-text">Searching Getcontact...</p>
+      </div>
+
+      <!-- Main Result Cards Area -->
+      <section id="results-section" class="results-section hidden">
+        <div class="result-layout">
+          <!-- Profile Panel -->
+          <div class="profile-card card animate-fade-in">
+            <div class="profile-header">
+              <div class="profile-avatar" id="profile-avatar-placeholder">
+                <span id="profile-initials">?</span>
+              </div>
+              <div class="profile-title">
+                <h2 id="profile-name">No Profile Found</h2>
+                <p id="profile-subtitle">Phone lookup result</p>
+              </div>
+            </div>
+            <div class="profile-details">
+              <div class="detail-row">
+                <span class="label">Number</span>
+                <span class="value" id="profile-number">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Carrier</span>
+                <span class="value" id="profile-carrier">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Country</span>
+                <span class="value" id="profile-country">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Spam Score</span>
+                <span class="value badge" id="profile-spam">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags List Panel -->
+          <div class="tags-card card animate-fade-in">
+            <h3>Contact Tags <span id="tags-count-badge" class="count-badge">0</span></h3>
+            <p class="section-desc">Names that other users saved this number as in their contact lists.</p>
+            <div id="tags-grid" class="tags-grid">
+              <!-- Dynamically populated tags -->
+            </div>
+            <div id="no-tags-fallback" class="no-tags-fallback hidden">
+              <p>No tags available for this number.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- History and Setup Section -->
+      <section class="secondary-section">
+        <!-- Search History -->
+        <div class="history-card card">
+          <h3>Recent Searches</h3>
+          <ul id="history-list" class="history-list">
+            <!-- Dynamically populated history -->
+          </ul>
+          <p id="no-history-fallback" class="no-history-fallback">No recent searches yet.</p>
+        </div>
+        
+      </section>
+    </main>
+  </div>
+  
+  <script src="js/app.js"></script>
+</body>
+</html>
